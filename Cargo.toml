@@ -16,6 +16,7 @@ x86_mwait = []
 aarch64 = []
 rv64 = []
 rv32 = []
+armv8m = []
 spinlock = []
 
 [dependencies.x86_64]

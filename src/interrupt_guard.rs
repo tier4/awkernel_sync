@@ -28,16 +28,23 @@ mod rv32;
 #[cfg(feature = "rv32")]
 pub use crate::interrupt_guard::rv32::*;
 
+#[cfg(feature = "armv8m")]
+mod armv8m;
+
+#[cfg(feature = "armv8m")]
+pub use crate::interrupt_guard::armv8m::*;
+
 #[cfg(not(any(
     feature = "x86",
     feature = "aarch64",
     feature = "std",
     feature = "rv64",
-    feature = "rv32"
+    feature = "rv32",
+    feature = "armv8m"
 )))]
 compile_error!(
     "awkernel_sync requires exactly one architecture feature to be enabled: \
-     one of `x86`, `aarch64`, `std`, `rv64`, or `rv32`."
+     one of `x86`, `aarch64`, `std`, `rv64`, `rv32`, or `armv8m`."
 );
 
 /// Disable interrupts and automatically restored the configuration.

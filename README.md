@@ -30,6 +30,7 @@ crate fails to compile with an explanatory `compile_error!`.
 | `aarch64` | AArch64 bare-metal interrupt control. |
 | `rv64` | RISC-V (64-bit) bare-metal interrupt control. |
 | `rv32` | RISC-V (32-bit) bare-metal interrupt control. |
+| `armv8m` | Armv8-M Mainline (e.g. Cortex-M33/M55/M85) bare-metal interrupt control using PRIMASK. |
 | `std` | Hosted build for tests/tooling; uses `parking_lot` and no-op interrupt guards. |
 | `spinlock` | Make `mutex::Mutex` use a spin lock instead of the MCS lock (`no_std` only). |
 
